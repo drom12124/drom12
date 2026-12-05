@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "securitycams",
+    "name": "Security Cameras",
+    "description": "Security camera blocks and a surveillance tablet with live view.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": [],
+    "credits": "",
+    "useDependencyInformation": false
+  }
+]

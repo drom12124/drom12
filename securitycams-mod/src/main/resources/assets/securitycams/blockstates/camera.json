@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "securitycams:camera" },
+    "facing=east":  { "model": "securitycams:camera", "y": 90 },
+    "facing=south": { "model": "securitycams:camera", "y": 180 },
+    "facing=west":  { "model": "securitycams:camera", "y": 270 }
+  }
+}

@@ -1,0 +1,12 @@
+tile.securitycams.camera.name=Камера видеонаблюдения
+item.securitycams.tablet.name=Планшет видеонаблюдения
+itemGroup.securitycams=Камеры видеонаблюдения
+securitycams.camera_name=Камера №%d
+securitycams.tablet.title=Видеонаблюдение
+securitycams.tablet.count=Камер: %d
+securitycams.tablet.empty1=Камеры не найдены.
+securitycams.tablet.empty2=Установите камеру и откройте планшет снова.
+securitycams.tablet.close=Закрыть
+securitycams.view.exit=Выход
+securitycams.view.connecting=ПОДКЛЮЧЕНИЕ К КАМЕРЕ...
+securitycams.view.rec=REC

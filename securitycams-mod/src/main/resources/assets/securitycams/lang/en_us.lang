@@ -1,0 +1,12 @@
+tile.securitycams.camera.name=Security Camera
+item.securitycams.tablet.name=Surveillance Tablet
+itemGroup.securitycams=Security Cameras
+securitycams.camera_name=Camera #%d
+securitycams.tablet.title=Surveillance
+securitycams.tablet.count=Cameras: %d
+securitycams.tablet.empty1=No cameras found.
+securitycams.tablet.empty2=Place a camera and open the tablet again.
+securitycams.tablet.close=Close
+securitycams.view.exit=Exit
+securitycams.view.connecting=CONNECTING TO CAMERA...
+securitycams.view.rec=REC
