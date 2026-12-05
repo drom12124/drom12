@@ -1,0 +1,47 @@
+name: Build mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Install Gradle 4.9
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-4.9-bin.zip
+          unzip -q gradle-4.9-bin.zip
+          echo "$PWD/gradle-4.9/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        working-directory: securitycams-mod
+        run: gradle setupCIWorkspace build --no-daemon --stacktrace
+
+      - name: Name the jar
+        run: |
+          ls -la securitycams-mod/build/libs
+          cp securitycams-mod/build/libs/securitycams-1.12.2-1.0.0.jar securitycams-1.12.2.jar
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: securitycams-1.12.2
+          path: securitycams-1.12.2.jar
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest securitycams-1.12.2.jar --title "securitycams-1.12.2" --notes "Automatic build"
